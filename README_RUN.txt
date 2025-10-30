@@ -28,40 +28,30 @@ A browser-based frontend that displays recommendations and products visually
 🧠 How It Works
 
 Data Preparation
-
-Two main CSV files are used:
-
-products.csv: contains product details (title, category, price, image)
-
-ratings.csv: contains user–product ratings
+   Two main CSV files are used:
+   products.csv: contains product details (title, category, price, image)
+   ratings.csv: contains user–product ratings
 
 Model Training (train.py)
-
-Ratings are converted into a user-item matrix.
-
-Truncated SVD reduces dimensionality and creates item embeddings.
-
-Artifacts (embeddings and index mapping) are saved for use by the backend.
+   Ratings are converted into a user-item matrix.
+   Truncated SVD reduces dimensionality and creates item embeddings.
+   Artifacts (embeddings and index mapping) are saved for use by the backend.
 
 Backend API (main.py)
-
-FastAPI loads embeddings and computes cosine similarity between products.
-
-Provides endpoints for fetching products, recommendations, and submitting feedback.
+   FastAPI loads embeddings and computes cosine similarity between products.
+   Provides endpoints for fetching products, recommendations, and submitting feedback.
 
 Frontend (index.html)
+   Calls the FastAPI endpoints using JavaScript (Fetch API).
+   Displays product cards and recommendation lists dynamically.
 
-Calls the FastAPI endpoints using JavaScript (Fetch API).
+⚙️ Tech Stack (Simple Explanation)
+  Backend: Built using FastAPI and Uvicorn — handles all API requests like showing products and giving recommendations.
+  Machine Learning: Uses scikit-learn, NumPy, and Pandas to find similar products and generate recommendations.
+  Frontend: Made with HTML, CSS, and JavaScript — shows the products and recommendations in a web page.
+  Data Storage: Uses CSV files (products.csv and ratings.csv) to store product data and user ratings.
+  Deployment: Runs locally on your system using Uvicorn, and can also be hosted on a server later.
 
-Displays product cards and recommendation lists dynamically.
-
-⚙️ Tech Stack
-Layer	Tools / Libraries	Description
-Backend	FastAPI, Uvicorn	API for product and recommendation endpoints
-Machine Learning	scikit-learn (TruncatedSVD), NumPy, Pandas	Generates item embeddings and similarity matrix
-Frontend	HTML, CSS, JavaScript	Provides a user interface to interact with the recommender
-Data Storage	CSV files	Simple local storage for product and rating data
-Deployment	Localhost via Uvicorn	Easily deployable on any local or cloud environment
 📁 Project Structure
 recommender-demo/
 │
